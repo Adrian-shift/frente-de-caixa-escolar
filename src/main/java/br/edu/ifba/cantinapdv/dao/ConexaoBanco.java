@@ -135,10 +135,10 @@ public class ConexaoBanco {
         String sql = "INSERT INTO produtos (nome, categoria, preco) VALUES (?, ?, ?)";
         try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
             Object[][] iniciais = {
-                    {"Ficha R$ 3,00", "Ficha", 3.00},
-                    {"Ficha R$ 5,00", "Ficha", 5.00},
-                    {"Ficha R$ 7,00", "Ficha", 7.00},
-                    {"Ficha R$ 10,00", "Ficha", 10.00}
+                    {"Ficha", "Ficha", 3.00},
+                    {"Ficha", "Ficha", 5.00},
+                    {"Ficha", "Ficha", 7.00},
+                    {"Ficha", "Ficha", 10.00}
             };
             for (Object[] p : iniciais) {
                 pstmt.setString(1, (String) p[0]);
