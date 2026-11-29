@@ -95,7 +95,7 @@
                 <!-- Formas de pagamento (a cor de cada botão vem do CSS; o escolhido fica verde) -->
                 <HBox spacing="10.0">
                     <children>
-                        <Button fx:id="btnDinheiro" graphicTextGap="8.0" maxWidth="Infinity" mnemonicParsing="false" styleClass="botao-pagamento" text="Dinheiro (F1)" HBox.hgrow="ALWAYS">
+                        <Button fx:id="btnDinheiro" contentDisplay="TOP" graphicTextGap="4.0" maxWidth="Infinity" mnemonicParsing="false" styleClass="botao-pagamento" text="Dinheiro&#10;(F1)" textAlignment="CENTER" HBox.hgrow="ALWAYS">
                             <graphic>
                                 <ImageView fitHeight="22.0" fitWidth="22.0" preserveRatio="true">
                                     <image>
@@ -104,7 +104,7 @@
                                 </ImageView>
                             </graphic>
                         </Button>
-                        <Button fx:id="btnCartao" graphicTextGap="8.0" maxWidth="Infinity" mnemonicParsing="false" styleClass="botao-pagamento" text="Cartão (F2)" HBox.hgrow="ALWAYS">
+                        <Button fx:id="btnCartao" contentDisplay="TOP" graphicTextGap="4.0" maxWidth="Infinity" mnemonicParsing="false" styleClass="botao-pagamento" text="Cartão&#10;(F2)" textAlignment="CENTER" HBox.hgrow="ALWAYS">
                             <graphic>
                                 <ImageView fitHeight="22.0" fitWidth="22.0" preserveRatio="true">
                                     <image>
@@ -113,7 +113,7 @@
                                 </ImageView>
                             </graphic>
                         </Button>
-                        <Button fx:id="btnPix" graphicTextGap="8.0" maxWidth="Infinity" mnemonicParsing="false" styleClass="botao-pagamento" text="PIX (F3)" HBox.hgrow="ALWAYS">
+                        <Button fx:id="btnPix" contentDisplay="TOP" graphicTextGap="4.0" maxWidth="Infinity" mnemonicParsing="false" styleClass="botao-pagamento" text="PIX&#10;(F3)" textAlignment="CENTER" HBox.hgrow="ALWAYS">
                             <graphic>
                                 <ImageView fitHeight="22.0" fitWidth="22.0" preserveRatio="true">
                                     <image>

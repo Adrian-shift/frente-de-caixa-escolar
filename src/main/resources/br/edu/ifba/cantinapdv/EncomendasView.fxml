@@ -24,83 +24,87 @@
             </children>
         </HBox>
 
-        <!-- Lista do dia -->
-        <TableView fx:id="tabelaEncomendas" VBox.vgrow="ALWAYS">
-            <columns>
-                <TableColumn fx:id="colCliente" prefWidth="160.0" text="Cliente" />
-                <TableColumn fx:id="colProduto" prefWidth="140.0" text="Produto" />
-                <TableColumn fx:id="colQuantidade" prefWidth="50.0" text="Qtd" />
-                <TableColumn fx:id="colTotal" prefWidth="90.0" text="Total" />
-                <TableColumn fx:id="colPagamento" prefWidth="90.0" text="Pagamento" />
-                <TableColumn fx:id="colEntrega" prefWidth="90.0" text="Entrega" />
-                <TableColumn fx:id="colObservacoes" prefWidth="200.0" text="Observações" />
-            </columns>
-        </TableView>
-
-        <Label fx:id="labelResumo" text="">
-            <font>
-                <Font name="System Bold" size="14.0" />
-            </font>
-        </Label>
-
-        <!-- Ações sobre a encomenda selecionada -->
-        <Label text="Com a encomenda selecionada na tabela:" textFill="#555555" />
-        <HBox spacing="10.0">
+        <!-- Painéis lado a lado: nova encomenda à esquerda e lista à direita -->
+        <HBox spacing="15.0" VBox.vgrow="ALWAYS">
             <children>
-                <Button fx:id="btnPagar" mnemonicParsing="false" styleClass="botao-acao, acao-primaria" text="Registrar pagamento" />
-                <Button fx:id="btnEntregar" mnemonicParsing="false" styleClass="botao-acao, acao-neutra" text="Marcar como entregue" />
-                <Button fx:id="btnCancelar" mnemonicParsing="false" styleClass="botao-acao, acao-perigo" text="Cancelar encomenda" />
-            </children>
-        </HBox>
-
-        <Separator />
-
-        <!-- Nova encomenda -->
-        <Label text="Nova encomenda (para o dia escolhido acima)">
-            <font>
-                <Font name="System Bold" size="14.0" />
-            </font>
-        </Label>
-
-        <HBox spacing="15.0">
-            <children>
-                <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                <!-- Nova encomenda -->
+                <VBox spacing="12.0" minWidth="0.0" HBox.hgrow="ALWAYS">
                     <children>
-                        <Label text="Cliente" />
-                        <TextField fx:id="campoCliente" promptText="Nome do aluno" />
+                        <Label text="Nova encomenda (para o dia escolhido acima)">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+
+                        <VBox spacing="5.0">
+                            <children>
+                                <Label text="Cliente" />
+                                <TextField fx:id="campoCliente" promptText="Nome do aluno" />
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="5.0">
+                            <children>
+                                <Label text="Produto" />
+                                <ComboBox fx:id="comboProduto" maxWidth="Infinity" promptText="Escolha" />
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="5.0">
+                            <children>
+                                <Label text="Qtd" />
+                                <TextField fx:id="campoQuantidade" text="1" />
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="5.0">
+                            <children>
+                                <Label text="Observações (opcional)" />
+                                <TextField fx:id="campoObservacoes" promptText="Ex.: sem feijão, entregar no intervalo" />
+                            </children>
+                        </VBox>
+
+                        <CheckBox fx:id="chkPagoAgora" mnemonicParsing="false" text="Já pagou agora" />
+                        <ComboBox fx:id="comboPagamento" maxWidth="Infinity" promptText="Forma de pagamento" />
+                        <Button fx:id="btnAdicionar" maxWidth="Infinity" mnemonicParsing="false" styleClass="botao-acao, acao-primaria" text="Adicionar encomenda" />
+
+                        <Label text="A forma de pagamento acima também vale para o botão &quot;Registrar pagamento&quot;." textFill="#555555" wrapText="true" />
+                        <Label fx:id="labelMensagem" text="" wrapText="true" />
                     </children>
                 </VBox>
-                <VBox prefWidth="240.0" spacing="5.0">
+
+                <!-- Lista do dia e ações -->
+                <VBox spacing="8.0" minWidth="0.0" HBox.hgrow="ALWAYS">
                     <children>
-                        <Label text="Produto" />
-                        <ComboBox fx:id="comboProduto" maxWidth="Infinity" promptText="Escolha" />
-                    </children>
-                </VBox>
-                <VBox prefWidth="70.0" spacing="5.0">
-                    <children>
-                        <Label text="Qtd" />
-                        <TextField fx:id="campoQuantidade" text="1" />
+                        <TableView fx:id="tabelaEncomendas" minHeight="0.0" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colCliente" prefWidth="160.0" text="Cliente" />
+                                <TableColumn fx:id="colProduto" prefWidth="140.0" text="Produto" />
+                                <TableColumn fx:id="colQuantidade" prefWidth="50.0" text="Qtd" />
+                                <TableColumn fx:id="colTotal" prefWidth="90.0" text="Total" />
+                                <TableColumn fx:id="colPagamento" prefWidth="90.0" text="Pagamento" />
+                                <TableColumn fx:id="colEntrega" prefWidth="90.0" text="Entrega" />
+                                <TableColumn fx:id="colObservacoes" prefWidth="200.0" text="Observações" />
+                            </columns>
+                        </TableView>
+
+                        <Label fx:id="labelResumo" text="">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+
+                        <Label text="Com a encomenda selecionada na tabela:" textFill="#555555" wrapText="true" />
+                        <HBox spacing="8.0">
+                            <children>
+                                <Button fx:id="btnPagar" maxWidth="Infinity" mnemonicParsing="false" styleClass="botao-acao, acao-primaria" text="Registrar pagamento" HBox.hgrow="ALWAYS" />
+                                <Button fx:id="btnEntregar" maxWidth="Infinity" mnemonicParsing="false" styleClass="botao-acao, acao-neutra" text="Marcar como entregue" HBox.hgrow="ALWAYS" />
+                                <Button fx:id="btnCancelar" maxWidth="Infinity" mnemonicParsing="false" styleClass="botao-acao, acao-perigo" text="Cancelar encomenda" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
                     </children>
                 </VBox>
             </children>
         </HBox>
-
-        <VBox spacing="5.0">
-            <children>
-                <Label text="Observações (opcional)" />
-                <TextField fx:id="campoObservacoes" promptText="Ex.: sem feijão, entregar no intervalo" />
-            </children>
-        </VBox>
-
-        <HBox alignment="CENTER_LEFT" spacing="15.0">
-            <children>
-                <CheckBox fx:id="chkPagoAgora" mnemonicParsing="false" text="Já pagou agora" />
-                <ComboBox fx:id="comboPagamento" prefWidth="190.0" promptText="Forma de pagamento" />
-                <Button fx:id="btnAdicionar" mnemonicParsing="false" styleClass="botao-acao, acao-primaria" text="Adicionar encomenda" />
-            </children>
-        </HBox>
-        <Label text="A forma de pagamento acima também vale para o botão &quot;Registrar pagamento&quot;." textFill="#555555" />
-
-        <Label fx:id="labelMensagem" text="" />
     </children>
 </VBox>

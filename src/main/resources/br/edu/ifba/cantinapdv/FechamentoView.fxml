@@ -1,117 +1,60 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
-
-<VBox prefHeight="720.0" prefWidth="760.0" spacing="12.0" styleClass="tela" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.edu.ifba.cantinapdv.controller.FechamentoController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-    </padding>
-    <children>
-        <Label text="Fechamento do Caixa">
-            <font>
-                <Font name="System Bold" size="22.0" />
-            </font>
-        </Label>
-
-        <!-- Escolha do dia e exportação -->
-        <HBox alignment="CENTER_LEFT" spacing="10.0">
+<ScrollPane fitToWidth="true" fitToHeight="false" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+            prefHeight="720.0" prefWidth="760.0"
+            xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="br.edu.ifba.cantinapdv.controller.FechamentoController">
+    <content>
+        <VBox prefHeight="720.0" prefWidth="760.0" spacing="12.0" styleClass="tela" stylesheets="@estilo.css">
+            <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/></padding>
             <children>
-                <Label text="Data:" />
-                <DatePicker fx:id="datePicker" />
-                <Button fx:id="btnExportar" mnemonicParsing="false" styleClass="botao-acao, acao-neutra" text="Exportar CSV" />
-            </children>
-        </HBox>
-
-        <!-- Totais por forma de pagamento -->
-        <Label text="Por forma de pagamento">
-            <font>
-                <Font name="System Bold" size="14.0" />
-            </font>
-        </Label>
-        <TableView fx:id="tabelaPagamentos" prefHeight="150.0">
-            <columns>
-                <TableColumn fx:id="colMetodo" prefWidth="300.0" text="Forma de pagamento" />
-                <TableColumn fx:id="colQtdVendas" prefWidth="160.0" text="Nº de vendas" />
-                <TableColumn fx:id="colTotalMetodo" prefWidth="200.0" text="Total" />
-            </columns>
-        </TableView>
-
-        <!-- Total geral -->
-        <HBox alignment="CENTER_LEFT">
-            <children>
-                <Label text="TOTAL DO DIA: ">
-                    <font>
-                        <Font name="System Bold" size="20.0" />
-                    </font>
-                </Label>
-                <Label fx:id="labelTotalDia" text="R$ 0,00" textFill="#1b5e20">
-                    <font>
-                        <Font name="System Bold" size="28.0" />
-                    </font>
-                </Label>
-            </children>
-        </HBox>
-
-        <!-- Aviso de vendas canceladas no dia -->
-        <Label fx:id="labelCancelamentos" text="" textFill="#c0392b" />
-
-        <!-- Itens vendidos -->
-        <Label text="Itens vendidos">
-            <font>
-                <Font name="System Bold" size="14.0" />
-            </font>
-        </Label>
-        <TableView fx:id="tabelaProdutos" VBox.vgrow="ALWAYS">
-            <columns>
-                <TableColumn fx:id="colProduto" prefWidth="300.0" text="Produto" />
-                <TableColumn fx:id="colQtdProduto" prefWidth="160.0" text="Quantidade" />
-                <TableColumn fx:id="colTotalProduto" prefWidth="200.0" text="Total" />
-            </columns>
-        </TableView>
-
-        <!-- Conferência do dinheiro na gaveta -->
-        <VBox spacing="10.0" styleClass="painel-conferencia">
-            <children>
-                <Label text="Conferência do DINHEIRO na gaveta">
-                    <font>
-                        <Font name="System Bold" size="17.0" />
-                    </font>
-                </Label>
-                <HBox alignment="BOTTOM_LEFT" spacing="20.0">
+                <Label text="Fechamento do Caixa"><font><Font name="System Bold" size="22.0"/></font></Label>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children><Label text="Data:"/><DatePicker fx:id="datePicker"/><Button fx:id="btnExportar" mnemonicParsing="false" styleClass="botao-acao, acao-neutra" text="Exportar CSV"/></children>
+                </HBox>
+                <Label text="Por forma de pagamento"><font><Font name="System Bold" size="14.0"/></font></Label>
+                <TableView fx:id="tabelaPagamentos" minHeight="150.0" prefHeight="150.0" maxHeight="150.0">
+                    <columns>
+                        <TableColumn fx:id="colMetodo" prefWidth="300.0" text="Forma de pagamento"/>
+                        <TableColumn fx:id="colQtdVendas" prefWidth="160.0" text="Nº de vendas"/>
+                        <TableColumn fx:id="colTotalMetodo" prefWidth="200.0" text="Total"/>
+                    </columns>
+                </TableView>
+                <HBox alignment="CENTER_LEFT">
                     <children>
-                        <VBox prefWidth="150.0" spacing="5.0">
-                            <children>
-                                <Label text="Troco inicial (R$)" />
-                                <TextField fx:id="campoTrocoInicial" promptText="0,00" />
-                            </children>
-                        </VBox>
-                        <VBox prefWidth="170.0" spacing="5.0">
-                            <children>
-                                <Label text="Dinheiro esperado" />
-                                <Label fx:id="labelDinheiroEsperado" text="R$ 0,00">
-                                    <font>
-                                        <Font name="System Bold" size="18.0" />
-                                    </font>
-                                </Label>
-                            </children>
-                        </VBox>
-                        <VBox prefWidth="150.0" spacing="5.0">
-                            <children>
-                                <Label text="Dinheiro contado (R$)" />
-                                <TextField fx:id="campoDinheiroContado" promptText="0,00" />
-                            </children>
-                        </VBox>
-                        <Button fx:id="btnSalvarConferencia" mnemonicParsing="false" styleClass="botao-acao, acao-primaria" text="Salvar conferência" />
+                        <Label text="TOTAL DO DIA: "><font><Font name="System Bold" size="20.0"/></font></Label>
+                        <Label fx:id="labelTotalDia" text="R$ 0,00" textFill="#1b5e20"><font><Font name="System Bold" size="28.0"/></font></Label>
                     </children>
                 </HBox>
-                <Label fx:id="labelDiferenca" text="" wrapText="true" />
-                <Label text="Esperado = troco inicial + vendas em dinheiro do dia (sem as canceladas). O troco inicial é opcional: se a cantina não usa, deixe vazio." textFill="#555555" wrapText="true" />
+                <Label fx:id="labelCancelamentos" text="" textFill="#c0392b"/>
+                <Label text="Itens vendidos"><font><Font name="System Bold" size="14.0"/></font></Label>
+                <TableView fx:id="tabelaProdutos" minHeight="170.0" prefHeight="200.0" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colProduto" prefWidth="300.0" text="Produto"/>
+                        <TableColumn fx:id="colQtdProduto" prefWidth="160.0" text="Quantidade"/>
+                        <TableColumn fx:id="colTotalProduto" prefWidth="200.0" text="Total"/>
+                    </columns>
+                </TableView>
+                <VBox spacing="10.0" styleClass="painel-conferencia">
+                    <children>
+                        <Label text="Conferência do DINHEIRO na gaveta"><font><Font name="System Bold" size="17.0"/></font></Label>
+                        <HBox alignment="BOTTOM_LEFT" spacing="20.0">
+                            <children>
+                                <VBox prefWidth="150.0" spacing="5.0"><children><Label text="Troco inicial (R$)"/><TextField fx:id="campoTrocoInicial" promptText="0,00"/></children></VBox>
+                                <VBox prefWidth="170.0" spacing="5.0"><children><Label text="Dinheiro esperado"/><Label fx:id="labelDinheiroEsperado" text="R$ 0,00"><font><Font name="System Bold" size="18.0"/></font></Label></children></VBox>
+                                <VBox prefWidth="150.0" spacing="5.0"><children><Label text="Dinheiro contado (R$)"/><TextField fx:id="campoDinheiroContado" promptText="0,00"/></children></VBox>
+                                <Button fx:id="btnSalvarConferencia" mnemonicParsing="false" styleClass="botao-acao, acao-primaria" text="Salvar conferência"/>
+                            </children>
+                        </HBox>
+                        <Label fx:id="labelDiferenca" text="" wrapText="true"/>
+                        <Label text="Esperado = troco inicial + vendas em dinheiro do dia (sem as canceladas). O troco inicial é opcional: se a cantina não usa, deixe vazio." textFill="#555555" wrapText="true"/>
+                    </children>
+                </VBox>
+                <Label fx:id="labelMensagem" text=""/>
             </children>
         </VBox>
-
-        <Label fx:id="labelMensagem" text="" />
-    </children>
-</VBox>
+    </content>
+</ScrollPane>
